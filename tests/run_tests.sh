@@ -8,11 +8,13 @@ bash -n "$ROOT_DIR/install.sh" "$ROOT_DIR/setup.sh" "$ROOT_DIR/sessions.sh" "$RO
 
 if command -v tmux >/dev/null 2>&1; then
   printf '[test] tmux config parse\n'
-  config_copy="$(mktemp)"
-  trap 'rm -f "$config_copy"' EXIT
-  grep -vF "run '~/.tmux/plugins/tpm/tpm'" "$ROOT_DIR/tmux.conf" > "$config_copy"
-  tmux -f "$config_copy" start-server
-  tmux -f "$config_copy" source-file "$config_copy"
+  # A private socket: without one this would load the config into the user's running tmux server.
+  work="$(mktemp -d)"
+  isolated=(tmux -S "$work/socket")
+  trap '"${isolated[@]}" kill-server 2>/dev/null || true; rm -rf "$work"' EXIT
+  grep -vF "run '~/.tmux/plugins/tpm/tpm'" "$ROOT_DIR/tmux.conf" > "$work/tmux.conf"
+  "${isolated[@]}" -f /dev/null new-session -d
+  "${isolated[@]}" source-file "$work/tmux.conf"
 else
   printf '[skip] tmux config parse (tmux not installed)\n'
 fi
