@@ -10,13 +10,9 @@ Mark items `[x]` when complete and move them to Done.
 
 ## Pending
 
-- [ ] [manual:2026-11-10] **Regenerate the architecture diagram PNGs** — the
-  `docs/diagrams/repo-architecture.puml.png` and `.drawio.png` renders still show
-  the old hardcoded workspace path; the sources and SVGs now say `$GIT_BASE`.
-  Run `./setup.sh` on a host with PlantUML and draw.io installed (neither is
-  present on the main workstation), then commit the refreshed images. Also check
-  `docs/contributor-architecture-blueprint.md` and the `sessions.sh` default
-  `GIT_BASE` for the same path if a portable default is wanted.
+- [ ] [manual:2026-12-23] **Portable default for `GIT_BASE`.** `sessions.sh` still defaults to one
+  workstation's path. **Requires human:** choose the default; changing it changes which sessions are
+  managed on a host that relies on it.
 
 - [ ] [manual:2026-10-15] **Ask GitHub Support to purge pre-rewrite commits** — this
   repository's published history was rewritten (most recently on 2026-10-15,
@@ -25,10 +21,12 @@ Mark items `[x]` when complete and move them to Done.
   of earlier pull requests, until Support garbage-collects them. The request
   is filed once for the whole portfolio from traction-control's backlog; mark
   this done when an old hash returns 404 here. Never push an old clone's
-  history back.
+  history back. **Requires human:** file (or confirm filed) the GitHub Support purge request.
 
 ## In Progress
 
 ## Done
 
+- [x] [manual:2026-11-10] **Regenerate the architecture diagram PNGs.** Both PNGs re-rendered from the current
+  sources with the PlantUML and draw.io builds that `archility` keeps; the blueprint no longer names the old path.
 - [x] [manual:2026-12-23] **Run CI jobs only when relevant files change.** No change needed: CI here is short lint or validation, so a detection job would cost as much as it skips.

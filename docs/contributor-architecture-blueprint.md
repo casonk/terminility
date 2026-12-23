@@ -27,7 +27,7 @@ This document is a concise map of how terminility installs, configures, and mana
    - TPM `run` directive is always the last line.
 
 3. **Session Management Layer** (`sessions.sh`)
-   - Scans `GIT_BASE` (default: `/mnt/4tb-m2/git`) with `find … -name ".git" -type d`.
+   - Scans `GIT_BASE` (default set in `sessions.sh`; override with `TERMINILITY_GIT_BASE`) with `find … -name ".git" -type d`.
    - Derives a tmux-safe session name from the relative path (`/` → `-`, spaces/dots → `-`).
    - Loads the previous managed session map from `~/.terminility_session_paths` (falling back to the legacy alias file when upgrading from older runs).
    - Recreates a managed session when the tracked repo path changed.
@@ -73,7 +73,7 @@ terminility/
 ## Data Flow
 
 ```
-/mnt/4tb-m2/git/**/.git    ← scanned by sessions.sh
+$GIT_BASE/**/.git          ← scanned by sessions.sh
          │
          ▼
 tmux sessions (created, updated, or pruned to match managed repos)
